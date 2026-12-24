@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-24T16:47:33Z",
+  "engine": "edge-tts",
+  "engineNote": "Free Microsoft Edge read-aloud neural voice via the edge-tts package. Stock voice, natural rate.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "volume": "+0%",
+  "sampleRate": 48000,
+  "timing": {
+    "leadIn": 0.8,
+    "gapBetweenSlides": 1.0,
+    "tail": 1.9,
+    "appendixLead": 0.6,
+    "appendixTail": 1.3,
+    "fullGap": 1.0
+  },
+  "loudness": {
+    "targetIntegratedLUFS": -16.0,
+    "targetTruePeakDBTP": -1.5,
+    "targetLRA": 7.0
+  },
+  "ttsOverrides": {
+    "slide-04": [
+      [
+        "Tishaura Jones",
+        "Tish-are-uh Jones"
+      ]
+    ]
+  },
+  "main": {
+    "fileWav": "audio/voiceover-main.wav",
+    "fileMp3": "audio/voiceover-main.mp3",
+    "runtimeSeconds": 313.508,
+    "runtimeClock": "5:14",
+    "wordCount": 741,
+    "wordsPerMinute": 141.8,
+    "slides": [
+      {
+        "slide": 1,
+        "title": "Title",
+        "start": 0.0,
+        "end": 17.856,
+        "startClock": "0:00",
+        "endClock": "0:18",
+        "narrationStart": 0.8,
+        "narrationEnd": 16.856,
+        "clipDuration": 16.056,
+        "words": 48,
+        "raw": "audio/raw/slide-01.mp3",
+        "segment": "audio/segments/slide-01.wav",
+        "text": "Imagine a voting rule that lets you say yes to more than one candidate — and rewards candidates who win broad acceptance, not just a narrow base. It’s called approval voting with a top-two runoff. Here’s why I think it’s the best simple way to pick a single winner."
+      },
+      {
+        "slide": 2,
+        "title": "The problem",
+        "start": 17.856,
+        "end": 47.896,
+        "startClock": "0:18",
+        "endClock": "0:48",
+        "narrationStart": 17.856,
+        "narrationEnd": 46.896,
+        "clipDuration": 29.04,
+        "words": 77,
+        "raw": "audio/raw/slide-02.mp3",
+        "segment": "audio/segments/slide-02.wav",
+        "text": "Most elections ask you to pick one name. That creates a familiar trap: vote for your true favorite, and you might help the candidate you like least. So voters learn to guess who’s “electable,” and candidates learn to focus on a narrow base. Party primaries can make it worse: a smaller, more motivated group of voters picks the nominees, and everyone else chooses between the survivors. Our current system shapes the choices before most of us vote."
+      },
+      {
+        "slide": 3,
+        "title": "A better system",
+        "start": 47.896,
+        "end": 76.232,
+        "startClock": "0:48",
+        "endClock": "1:16",
+        "narrationStart": 47.896,
+        "narrationEnd": 75.232,
+        "clipDuration": 27.336,
+        "words": 69,
+        "raw": "audio/raw/slide-03.mp3",
+        "segment": "audio/segments/slide-03.wav",
+        "text": "Here’s a better system. Step one: one open approval round, where every voter can check every candidate they’d be willing to accept. Step two: the two candidates with the most approvals advance. Step three: the runoff. Voters choose between those two, and the majority wins. Unlike a top-two primary, the first round isn’t pick-one. You don’t have to take support away from your favorite to keep another option viable."
+      },
+      {
+        "slide": 4,
+        "title": "Real-world proof: St. Louis",
+        "start": 76.232,
+        "end": 125.28,
+        "startClock": "1:16",
+        "endClock": "2:05",
+        "narrationStart": 76.232,
+        "narrationEnd": 124.28,
+        "clipDuration": 48.048,
+        "words": 103,
+        "raw": "audio/raw/slide-04.mp3",
+        "segment": "audio/segments/slide-04.wav",
+        "text": "This isn’t just a thought experiment. In March 2021, St. Louis used approval voting for its mayoral primary. Four candidates, and voters could approve as many as they liked. Tishaura Jones led with 57% approval. Cara Spencer was second with 46%. Both advanced — with an average of 1.56 approvals per ballot. Five weeks later, Jones beat Spencer 51.7% to 47.8%, and became the city’s first Black woman mayor. The elections director reported no confusion. St. Louis Public Radio’s analysis said approval likely helped Spencer reach the runoff. And in a March survey, 81% of voters appreciated how simple it was."
+      },
+      {
+        "slide": 5,
+        "title": "The center squeeze",
+        "start": 125.28,
+        "end": 172.144,
+        "startClock": "2:05",
+        "endClock": "2:52",
+        "narrationStart": 125.28,
+        "narrationEnd": 171.144,
+        "clipDuration": 45.864,
+        "words": 105,
+        "raw": "audio/raw/slide-05.mp3",
+        "segment": "audio/segments/slide-05.wav",
+        "text": "Suppose we have two meat-lovers, two vegans, and one person who likes a mix of meat and veggies. They’re choosing among three restaurants, and everyone has to pick only one. Here’s how approval top-two prevents a particular kind of premature elimination. Steakhouse and Greens each get two first-choice votes. Bistro gets one. So in a pick-one top-two round, Bistro is out. In instant-runoff, Bistro is eliminated first, and Steakhouse beats Greens, three to two. But put Bistro head-to-head with either rival, and Bistro wins every time, three to two. Most friends prefer Bistro to either rival. First-choice voting counts only first choices, not head-to-head results."
+      },
+      {
+        "slide": 6,
+        "title": "Spoilers & clones",
+        "start": 172.144,
+        "end": 204.824,
+        "startClock": "2:52",
+        "endClock": "3:25",
+        "narrationStart": 172.144,
+        "narrationEnd": 203.824,
+        "clipDuration": 31.68,
+        "words": 77,
+        "raw": "audio/raw/slide-06.mp3",
+        "segment": "audio/segments/slide-06.wav",
+        "text": "Now suppose nine friends are choosing dinner. Four will only pick Steakhouse. Five want a place with meat and veg options, and each suggests a different one: Bistro, Trattoria, Taqueria, Noodle Bar, Curry House. Under pick-one, Steakhouse gets four votes. Each meat-and-veg option gets one. The meat-and-veg vote splits five ways, so Steakhouse wins with 44%, even though five of nine wanted meat and veg. Each good option is a spoiler — and a clone of the others."
+      },
+      {
+        "slide": 7,
+        "title": "One consensus pick",
+        "start": 204.824,
+        "end": 242.112,
+        "startClock": "3:25",
+        "endClock": "4:02",
+        "narrationStart": 204.824,
+        "narrationEnd": 241.112,
+        "clipDuration": 36.288,
+        "words": 89,
+        "raw": "audio/raw/slide-07.mp3",
+        "segment": "audio/segments/slide-07.wav",
+        "text": "Now give those same nine friends an approval ballot. Everyone can check more than one place. The five meat-and-veg fans approve Bistro and their own favorite; four also approve one more spot. Bistro is approved by all nine. Steakhouse gets four. Every other meat-and-veg spot gets two. The clones no longer spoil the consensus. The top two are Bistro and Steakhouse. In the runoff, the five meat-and-veg fans back Bistro; the four steak-first friends back Steakhouse. Bistro wins, five to four. One consensus pick — without anyone abandoning their favorite."
+      },
+      {
+        "slide": 8,
+        "title": "The runoff debate",
+        "start": 242.112,
+        "end": 282.064,
+        "startClock": "4:02",
+        "endClock": "4:42",
+        "narrationStart": 242.112,
+        "narrationEnd": 281.064,
+        "clipDuration": 38.952,
+        "words": 105,
+        "raw": "audio/raw/slide-08.mp3",
+        "segment": "audio/segments/slide-08.wav",
+        "text": "Now, the runoff is where the debate happens. After the approval round narrows the field, the top two finalists are already broadly acceptable. In the runoff, they have to compete for a majority. They can’t win by appealing only to their own base. They have to make their case to everyone — to undecided voters, and to people who backed someone else first. Compare that with a party primary: candidates run to their base, and everyone else picks from candidates they don’t like in the general election. Here, approval does the narrowing, and the runoff creates a real contest of ideas between two broadly liked finalists."
+      },
+      {
+        "slide": 9,
+        "title": "Recap & close",
+        "start": 282.064,
+        "end": 313.508,
+        "startClock": "4:42",
+        "endClock": "5:14",
+        "narrationStart": 282.064,
+        "narrationEnd": 311.608,
+        "clipDuration": 29.544,
+        "words": 68,
+        "raw": "audio/raw/slide-09.mp3",
+        "segment": "audio/segments/slide-09.wav",
+        "text": "So here’s the case. Approval top-two stops the squeeze: broad support counts before anyone is eliminated. It beats the spoilers: good options don’t split the vote, so a consensus pick can emerge. And it creates the debate: the runoff makes two broadly liked finalists compete for a majority. Approve many. Advance two. Decide together. If we want elections that reward broad coalitions, our rules should reward them too."
+      }
+    ],
+    "qa": {
+      "inputI": "-21.44",
+      "inputTP": "-2.25",
+      "inputLRA": "3.70",
+      "outputI": "-16.39",
+      "outputTP": "-4.73",
+      "outputLRA": "3.50"
+    }
+  },
+  "appendix": {
+    "fileWav": "audio/voiceover-appendix.wav",
+    "fileMp3": "audio/voiceover-appendix.mp3",
+    "runtimeSeconds": 44.068,
+    "runtimeClock": "0:44",
+    "wordCount": 109,
+    "optional": true,
+    "detail": {
+      "title": "Appendix — our tie rule",
+      "start": 0.0,
+      "end": 44.068,
+      "startClock": "0:00",
+      "endClock": "0:44",
+      "narrationStart": 0.6,
+      "narrationEnd": 42.768,
+      "clipDuration": 42.168,
+      "words": 109,
+      "optional": true,
+      "raw": "audio/raw/appendix.mp3",
+      "segment": "audio/segments/appendix.wav",
+      "text": "What if a vote ties? Here’s our proposed rule — separate from St. Louis’s current law. In the approval stage, count approvals and keep every candidate at or above the second-highest total. Ties count at the higher rank. If that leaves more than two candidates, hold one more approval ballot among them, open to every voter. If three or more still remain, fill the remaining runoff spots by public random draw. In the runoff, the candidate with more votes wins. If the two finalists tie, hold one re-vote between the same two candidates. If they tie again, draw lots. More voting first; a public lottery only if the tie survives."
+    },
+    "qa": {
+      "inputI": "-21.49",
+      "inputTP": "-2.61",
+      "inputLRA": "5.00",
+      "outputI": "-16.48",
+      "outputTP": "-4.68",
+      "outputLRA": "4.70"
+    }
+  },
+  "full": {
+    "fileWav": "audio/voiceover-full.wav",
+    "fileMp3": "audio/voiceover-full.mp3",
+    "runtimeSeconds": 358.576,
+    "runtimeClock": "5:59",
+    "mainEnd": 313.508,
+    "appendixStart": 314.508,
+    "appendixStartClock": "5:15",
+    "qa": {
+      "inputI": "-21.43",
+      "inputTP": "-2.25",
+      "inputLRA": "3.80",
+      "outputI": "-16.38",
+      "outputTP": "-4.66",
+      "outputLRA": "3.50"
+    }
+  }
+}

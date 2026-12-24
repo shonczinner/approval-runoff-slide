@@ -1,0 +1,7 @@
+# Publish only the static GitHub Pages build and repo-facing docs.
+# Everything else (WAV masters, raw audio, previews, dev tools, local server,
+# internal notes/plan, build script) stays local.
+/*
+!/.gitignore
+!/README.md
+!/docs/

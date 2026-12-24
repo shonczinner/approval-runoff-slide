@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto viewer · Approve Many. Advance Two. Decide Together.</title>
+  <meta name="description" content="Play the AI voiceover and watch the slide deck advance automatically in sync.">
+  <meta name="theme-color" content="#0b1210">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23172321'/%3E%3Cpath d='M24 18l24 14-24 14z' fill='%237adbc8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body class="is-loading">
+  <main id="viewer" class="viewer" aria-label="Automated slide and narration viewer">
+    <div class="stage-shell" id="stageShell">
+      <iframe id="deck" title="Slide deck" tabindex="-1" aria-hidden="true"></iframe>
+    </div>
+
+    <section id="startOverlay" class="overlay" aria-labelledby="startTitle">
+      <div class="overlay-inner">
+        <div class="overlay-top">
+          <span class="brandmark"><i></i> APPROVAL TOP-TWO RUNOFF</span>
+          <span class="overlay-tag">AUTO-SYNCED VIEWER</span>
+        </div>
+        <div class="overlay-main">
+          <span class="overlay-kicker">SLIDES + AI NARRATION, IN SYNC</span>
+          <h1 id="startTitle">Approve many.<br><span class="mint">Advance two.</span><br><span class="gold">Watch it together.</span></h1>
+          <p class="overlay-sub">Press play once. The narration runs at its natural pace, the slides advance automatically, and the timing stays locked to the voice track.</p>
+          <button type="button" id="startBtn" class="start-btn" disabled>
+            <span class="start-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            </span>
+            <span id="startBtnLabel">Loading slides…</span>
+          </button>
+          <dl class="overlay-facts">
+            <div><dt>RUNTIME</dt><dd id="factMain">5:14</dd></div>
+            <div><dt>VOICE</dt><dd>Stock AI · natural pace</dd></div>
+            <div><dt>APPENDIX</dt><dd>0:44 · optional</dd></div>
+            <div><dt>CONTROLS</dt><dd>Space play · H hide bar</dd></div>
+          </dl>
+        </div>
+        <div class="overlay-foot">
+          <a href="../audio/index.html">Audio only</a>
+          <a href="../slides/index.html">Open deck</a>
+          <span>Runs entirely in your browser — no server, no video file.</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="chrome" class="chrome" role="region" aria-label="Voiceover playback controls">
+      <div class="chrome-row">
+        <button type="button" id="playBtn" class="icon-btn primary" aria-label="Play narration" title="Play / pause (Space)">
+          <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>
+          <svg class="ico ico-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.7 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4.5v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="time" aria-live="off"><span id="curTime">0:00</span><span class="slash">/</span><span id="totalTime">5:14</span></div>
+
+        <div class="timeline-wrap">
+          <div class="seek-wrap">
+            <div id="seekFill" class="seek-fill" aria-hidden="true"></div>
+            <div id="ticks" class="ticks" aria-hidden="true"></div>
+            <input id="seek" class="seek" type="range" min="0" max="313.508" step="0.01" value="0" aria-label="Seek through the narration">
+          </div>
+          <div class="timeline-meta">
+            <span id="slideCounter">01 / 09</span>
+            <span id="slideName">Title</span>
+          </div>
+        </div>
+
+        <label class="toggle" for="appendixToggle" title="Include the optional tie-rule appendix">
+          <input type="checkbox" id="appendixToggle">
+          <span class="switch" aria-hidden="true"></span>
+          <span class="toggle-text">Appendix <small>+0:44</small></span>
+        </label>
+        <button type="button" id="muteBtn" class="icon-btn" aria-label="Mute narration" title="Mute (M)">
+          <svg class="ico ico-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="ico ico-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" id="fsBtn" class="icon-btn" aria-label="Enter fullscreen" title="Fullscreen (F)">
+          <svg class="ico ico-fs" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="ico ico-fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="chrome-row sub">
+        <div id="dots" class="dots" role="group" aria-label="Jump to slide"></div>
+        <span class="keys"><b>SPACE</b> play/pause <i></i> <b>← →</b> ±5s <i></i> <b>A</b> appendix <i></i> <b>H</b> hide controls <i></i> <b>F</b> fullscreen</span>
+      </div>
+    </div>
+
+    <div id="errorPanel" class="error-panel" hidden role="alert">
+      <span class="error-k">VIEWER ERROR</span>
+      <h2>Could not start the automated viewer.</h2>
+      <p id="errorText"></p>
+    </div>
+  </main>
+
+  <audio id="audio" preload="auto"></audio>
+  <script src="viewer.js"></script>
+</body>
+</html>
