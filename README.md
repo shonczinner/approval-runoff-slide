@@ -6,11 +6,7 @@ The whole published site is about **6 MB**.
 
 ## Live site
 
-After enabling GitHub Pages, the demo lives at:
-
-```text
-https://<your-username>.github.io/<repo>/
-```
+**https://shonczinner.github.io/approval-runoff-slide/**
 
 That URL opens the **automated viewer**: press **Play narration** and the slides advance in sync with the voice. An optional 44-second tie-rule appendix can be toggled on or off.
 
@@ -57,25 +53,18 @@ Voice: stock Microsoft neural voice `en-US-AndrewMultilingualNeural` via Edge TT
 
 The transport bar fades after a couple of seconds while playing; move the pointer to bring it back.
 
-## Publish on GitHub Pages
+## Hosting on GitHub Pages
 
-This folder is already a git repository on `main`, with the static site committed under `docs/`.
+The static site is served from `docs/` on `main` (Settings → Pages → Deploy from a branch → `main` / `/docs`). No build step, GitHub Action, API key, or server is required at runtime, and relative links work under the `/approval-runoff-slide/` project path.
 
-1. Create an empty repository on GitHub (no starter README or license, to avoid a conflicting first push).
-2. Connect and push:
+To update the live demo, rebuild `docs/` locally, commit it, and push to `main`:
 
-   ```bash
-   git remote add origin git@github.com:<your-username>/<repo>.git
-   git push -u origin main
-   ```
-
-3. In the repository: **Settings → Pages → Build and deployment**.
-   - **Source:** Deploy from a branch
-   - **Branch:** `main`
-   - **Folder:** `/docs`
-   - Save.
-
-No build step, GitHub Action, API key, or server is required. GitHub Pages serves the relative links under `/<repo>/` correctly.
+```bash
+uv run --with imageio-ffmpeg python tools/build_site.py
+git add docs README.md .gitignore
+git commit -m "Update static site"
+git push
+```
 
 ## Notes on the prototype
 
