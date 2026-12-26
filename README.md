@@ -18,7 +18,7 @@ Only the minimal static build is tracked:
 |---|---|
 | `docs/` | The complete GitHub Pages site. Nothing else is needed to host it. |
 | `docs/index.html` | Opens the viewer. |
-| `docs/viewer/` | Automated slide + narration player: play/pause, draggable timeline, slide dots, appendix toggle, mute, fullscreen, auto-hiding controls. |
+| `docs/viewer/` | Automated slide + narration player: play/pause, draggable timeline, transcript drawer with the original script, slide dots, appendix toggle, mute, fullscreen, auto-hiding controls. |
 | `docs/slides/` | The live 16:9 slide deck (9 main slides + optional tie-rule appendix). |
 | `docs/audio/` | Audio-only page with players and timing sheet, plus the three MP3 tracks and `timing.json`. |
 | `docs/assets/fonts/` | Bundled Space Grotesk and Inter web fonts with their licenses. |
@@ -45,6 +45,7 @@ Voice: stock Microsoft neural voice `en-US-AndrewMultilingualNeural` via Edge TT
 | `Space` / `K` | Play or pause |
 | `←` / `→` | Skip back or forward 5 seconds |
 | `A` | Toggle the optional appendix |
+| `T` | Open or close the transcript (`Esc` closes it) |
 | `R` | Restart from 0:00 |
 | `M` | Mute or unmute |
 | `F` | Enter or exit fullscreen |
@@ -52,6 +53,8 @@ Voice: stock Microsoft neural voice `en-US-AndrewMultilingualNeural` via Edge TT
 | Timeline | Drag or click to seek; with it focused, arrows seek 5s, `Home`/`End` jump to the ends |
 
 The transport bar fades after a couple of seconds while playing; move the pointer to bring it back.
+
+**Transcript:** open it with the **Transcript** button (or `View transcript` on the start screen). It shows the narration exactly as written — `Tishaura Jones`, not pronunciation respellings — with selectable text and slide headings that jump to that section. The optional appendix is included.
 
 ## Hosting on GitHub Pages
 
@@ -68,6 +71,7 @@ git push
 
 ## Notes on the prototype
 
+- The slides are regular HTML/CSS text, not images. The animated stage disables text selection so clicks and drags stay controls; the transcript drawer is the copy-friendly text view.
 - The slides, narration text, timings, and audio are all data-driven at playback time via `docs/audio/timing.json`; the viewer itself is generic enough to become the player for future generated decks.
 - The example on slide 5 is illustrative, not polling data. Slide 4 uses the real 2021 St. Louis mayoral election under approval voting; the appendix is a proposal and is labeled as not being St. Louis law.
 - Seeking uses static file byte-range requests, which GitHub Pages supports.

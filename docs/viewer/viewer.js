@@ -24,6 +24,11 @@
   const slideCounter = $("slideCounter");
   const slideName = $("slideName");
   const appendixToggle = $("appendixToggle");
+  const transcriptBtn = $("transcriptBtn");
+  const startTranscriptBtn = $("startTranscriptBtn");
+  const transcriptPanel = $("transcriptPanel");
+  const transcriptList = $("transcriptList");
+  const transcriptClose = $("transcriptClose");
   const factMain = $("factMain");
   const errorPanel = $("errorPanel");
   const errorText = $("errorText");
@@ -48,6 +53,8 @@
     scrubbing: false,
     lastPaint: -1,
     errorShown: false,
+    transcriptOpen: false,
+    transcriptOpener: null,
     idleTimer: 0
   };
 
@@ -207,6 +214,138 @@
     });
   }
 
+  /* ── Transcript ────────────────────────────────────────────────────── */
+
+  function buildTranscript() {
+    const t = state.timing;
+    if (!t) return;
+    transcriptList.textContent = "";
+
+    const items = t.main.slides.map((slide) => ({
+      slide: slide.slide,
+      title: slide.title,
+      text: slide.text,
+      start: slide.start,
+      timeLabel: `${slide.startClock}–${slide.endClock}`,
+      isAppendix: false
+    }));
+    const appendix = t.appendix.detail;
+    items.push({
+      slide: 10,
+      title: appendix.title,
+      text: appendix.text,
+      start: t.full.appendixStart,
+      timeLabel: `OPTIONAL · ${appendix.startClock}–${appendix.endClock}`,
+      isAppendix: true
+    });
+
+    items.forEach((item) => {
+      const entry = document.createElement("article");
+      entry.className = `transcript-entry${item.isAppendix ? " appendix" : ""}`;
+      entry.dataset.slide = String(item.slide);
+
+      const jump = document.createElement("button");
+      jump.type = "button";
+      jump.className = "transcript-jump";
+      jump.title = "Jump to this section";
+
+      const num = document.createElement("span");
+      num.className = "transcript-num";
+      num.textContent = item.isAppendix ? "APPENDIX" : pad2(item.slide);
+
+      const title = document.createElement("span");
+      title.className = "transcript-title";
+      title.textContent = item.title;
+      if (item.isAppendix) {
+        const pill = document.createElement("span");
+        pill.className = "transcript-pill";
+        pill.textContent = "OPTIONAL";
+        title.appendChild(pill);
+      }
+
+      const time = document.createElement("span");
+      time.className = "transcript-time";
+      time.textContent = item.timeLabel;
+
+      jump.append(num, title, time);
+      jump.addEventListener("click", () => {
+        jumpToTranscriptSlide(item);
+        jump.blur();
+        wake();
+      });
+
+      const text = document.createElement("p");
+      text.className = "transcript-text";
+      text.textContent = item.text;
+
+      entry.append(jump, text);
+      transcriptList.appendChild(entry);
+    });
+  }
+
+  function highlightTranscript(index) {
+    transcriptList.querySelectorAll(".transcript-entry").forEach((entry, i) => {
+      const active = i === index;
+      entry.classList.toggle("active", active);
+      if (active) entry.setAttribute("aria-current", "true");
+      else entry.removeAttribute("aria-current");
+    });
+  }
+
+  function jumpToTranscriptSlide(item) {
+    if (!state.timing || state.switching) return;
+    if (item.isAppendix && !state.appendix) {
+      appendixToggle.checked = true;
+      onAppendixToggle({
+        time: item.start,
+        resume: state.started && !audio.paused && !audio.ended
+      });
+    } else {
+      seekTo(item.start);
+    }
+  }
+
+  function setTranscript(open, opener = null) {
+    if (!state.timing) return;
+    const next = Boolean(open);
+    if (next === state.transcriptOpen) {
+      if (next) transcriptPanel.focus({ preventScroll: true });
+      return;
+    }
+
+    state.transcriptOpen = next;
+    if (next) {
+      state.transcriptOpener = opener === startTranscriptBtn ? opener : null;
+    }
+    body.classList.toggle("transcript-open", next);
+    transcriptPanel.setAttribute("aria-hidden", next ? "false" : "true");
+    transcriptPanel.inert = !next;
+    transcriptBtn.setAttribute("aria-expanded", next ? "true" : "false");
+    transcriptBtn.setAttribute("aria-label", next ? "Hide transcript" : "View transcript");
+    transcriptBtn.title = next ? "Hide transcript (T)" : "View transcript (T)";
+
+    if (next) {
+      highlightTranscript(state.activeIndex);
+      transcriptPanel.focus({ preventScroll: true });
+      const active = transcriptList.querySelector(".transcript-entry.active");
+      if (active) active.scrollIntoView({ block: "nearest" });
+      wake();
+    } else {
+      const restore = state.transcriptOpener;
+      state.transcriptOpener = null;
+      if (transcriptPanel.contains(document.activeElement) && document.activeElement.blur) {
+        document.activeElement.blur();
+      }
+      if (restore && document.contains(restore) && !restore.closest("[inert]") && typeof restore.focus === "function") {
+        restore.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function toggleTranscript(opener = null) {
+    setTranscript(!state.transcriptOpen, opener);
+  }
+
   /* ── Painting the current frame ────────────────────────────────────── */
 
   function setActiveSlide(index) {
@@ -230,6 +369,8 @@
       slideName.textContent = entry.title;
       painted.name = entry.title;
     }
+
+    highlightTranscript(index);
 
     if (state.activeSlide !== entry.slide) {
       state.activeSlide = entry.slide;
@@ -322,11 +463,13 @@
   function startViewing() {
     if (!state.ready || state.started) return;
     markStarted();
-    if (state.appendix) {
-      // Source already loaded while the overlay was up; just make sure we are at the start.
+    // Normally playback starts at 0:00. If the visitor jumped via the transcript
+    // while the start overlay was still up, continue from that chosen section.
+    if (currentTime() < 0.05) {
       seekTo(0);
     } else {
-      seekTo(0);
+      state.lastPaint = -1;
+      updateFromAudio(true);
     }
     safePlay();
     wake();
@@ -507,7 +650,7 @@
     return token === state.switchSeq;
   }
 
-  function onAppendixToggle() {
+  function onAppendixToggle(options = {}) {
     if (!state.timing || state.switching) {
       appendixToggle.checked = state.appendix;
       return;
@@ -515,10 +658,11 @@
     const want = appendixToggle.checked;
     if (want === state.appendix) return;
 
-    const t = currentTime();
+    const hasTarget = Number.isFinite(options.time);
+    const t = hasTarget ? options.time : currentTime();
     const wasPlaying = state.started && !audio.paused && !audio.ended;
     let target = t;
-    let resume = wasPlaying;
+    let resume = typeof options.resume === "boolean" ? options.resume : wasPlaying;
 
     // Leaving the appendix from inside it: stop at the end of the main cut.
     if (!want && t > state.timing.main.runtimeSeconds) {
@@ -581,6 +725,9 @@
   bindClick(playBtn, togglePlay);
   bindClick(muteBtn, toggleMute);
   bindClick(fsBtn, toggleFullscreen);
+  bindClick(startTranscriptBtn, () => toggleTranscript(startTranscriptBtn));
+  bindClick(transcriptClose, () => setTranscript(false));
+  transcriptBtn.addEventListener("click", () => toggleTranscript(transcriptBtn));
 
   appendixToggle.addEventListener("change", onAppendixToggle);
   const appendixLabel = appendixToggle.closest("label");
@@ -646,11 +793,24 @@
     if (event.defaultPrevented) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     const target = event.target;
+    const key = event.key;
+
+    // Transcript shortcuts work before playback starts and regardless of which
+    // transcript control has focus.
+    if (key === "Escape" && state.transcriptOpen) {
+      event.preventDefault();
+      setTranscript(false);
+      return;
+    }
+    if ((key === "t" || key === "T") && state.timing) {
+      event.preventDefault();
+      toggleTranscript();
+      return;
+    }
+
     const tag = target && target.tagName ? target.tagName.toLowerCase() : "";
     if (tag === "input" || tag === "button" || tag === "a" || tag === "textarea" || tag === "select") return;
     if (target && target.isContentEditable) return;
-
-    const key = event.key;
 
     if (!state.started) {
       if ((key === " " || key === "Enter") && state.ready) {
@@ -773,8 +933,9 @@
       return;
     }
 
-    // Build the visible timeline before audio metadata arrives so the player
-    // never renders with a stale 0:00 total.
+    // Build the transcript from the original script text (not TTS pronunciation
+    // respellings), then the visible timeline before audio metadata arrives.
+    buildTranscript();
     rebuildTimeline(false);
     seek.value = "0";
     updateTimeUI(0, { forceAria: true });

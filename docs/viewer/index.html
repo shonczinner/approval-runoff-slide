@@ -41,6 +41,7 @@
         <div class="overlay-foot">
           <a href="../audio/index.html">Audio only</a>
           <a href="../slides/index.html">Open deck</a>
+          <button type="button" id="startTranscriptBtn" class="link-btn">View transcript</button>
           <span>Runs entirely in your browser — no server, no video file.</span>
         </div>
       </div>
@@ -72,6 +73,10 @@
           <span class="switch" aria-hidden="true"></span>
           <span class="toggle-text">Appendix <small>+0:44</small></span>
         </label>
+        <button type="button" id="transcriptBtn" class="transcript-btn" aria-label="View transcript" aria-expanded="false" aria-controls="transcriptPanel" title="View transcript (T)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h9l3 3V19.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 11h6M9 14.5h6M9 7.8h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="transcript-label">Transcript</span>
+        </button>
         <button type="button" id="muteBtn" class="icon-btn" aria-label="Mute narration" title="Mute (M)">
           <svg class="ico ico-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <svg class="ico ico-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -83,9 +88,21 @@
       </div>
       <div class="chrome-row sub">
         <div id="dots" class="dots" role="group" aria-label="Jump to slide"></div>
-        <span class="keys"><b>SPACE</b> play/pause <i></i> <b>← →</b> ±5s <i></i> <b>A</b> appendix <i></i> <b>H</b> hide controls <i></i> <b>F</b> fullscreen</span>
+        <span class="keys"><b>SPACE</b> play/pause <i></i> <b>← →</b> ±5s <i></i> <b>A</b> appendix <i></i> <b>T</b> transcript <i></i> <b>H</b> hide controls <i></i> <b>F</b> fullscreen</span>
       </div>
     </div>
+
+    <aside id="transcriptPanel" class="transcript-panel" role="dialog" aria-modal="false" aria-labelledby="transcriptTitle" aria-hidden="true" tabindex="-1" inert>
+      <header class="transcript-head">
+        <div>
+          <span class="transcript-k">ORIGINAL WORDING</span>
+          <h2 id="transcriptTitle">Transcript</h2>
+        </div>
+        <button type="button" id="transcriptClose" class="transcript-close" aria-label="Close transcript" title="Close (Esc)">✕</button>
+      </header>
+      <p class="transcript-note">The narration exactly as written, with names spelled normally. Click a slide heading to jump to that section.</p>
+      <div id="transcriptList" class="transcript-list"></div>
+    </aside>
 
     <div id="errorPanel" class="error-panel" hidden role="alert">
       <span class="error-k">VIEWER ERROR</span>
