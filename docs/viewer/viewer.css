@@ -71,12 +71,13 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
   height: min(56.25vw, 100vh);
   border: 0;
   background: #0b1412;
-  pointer-events: none;
+  pointer-events: auto;
   opacity: 0;
   transition: opacity 0.5s ease;
   box-shadow: 0 30px 100px rgba(0, 0, 0, 0.55);
 }
 body.is-ready #deck { opacity: 1; }
+#deck:focus { outline: none; }
 
 /* ── Start overlay ────────────────────────────────────────────────────── */
 

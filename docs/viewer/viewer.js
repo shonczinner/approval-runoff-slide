@@ -683,6 +683,11 @@
       if (!doc || !doc.body) throw new Error("Slide deck document unavailable");
       // The viewer owns all controls; keep the deck's own HUD and hotkeys out of the way.
       doc.body.classList.add("ui-hidden");
+      // Pointer/keyboard activity inside the deck no longer reaches the parent
+      // window, so forward wake-ups to keep the transport bar's auto-hide in sync.
+      ["pointermove", "pointerdown", "touchstart", "wheel", "keydown"].forEach((type) => {
+        doc.addEventListener(type, wake, { passive: true });
+      });
       state.deckReady = true;
       state.activeSlide = null;
       if (state.timing && state.entries.length) {
@@ -906,7 +911,7 @@
 
   async function boot() {
     deckFrame.addEventListener("load", onDeckLoad);
-    deckFrame.src = "../slides/index.html";
+    deckFrame.src = "../slides/index.html?embed=1";
 
     try {
       const response = await fetch("../audio/timing.json", { cache: "no-store" });

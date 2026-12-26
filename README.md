@@ -18,7 +18,7 @@ Only the minimal static build is tracked:
 |---|---|
 | `docs/` | The complete GitHub Pages site. Nothing else is needed to host it. |
 | `docs/index.html` | Opens the viewer. |
-| `docs/viewer/` | Automated slide + narration player: play/pause, draggable timeline, transcript drawer with the original script, slide dots, appendix toggle, mute, fullscreen, auto-hiding controls. |
+| `docs/viewer/` | Automated slide + narration player: play/pause, draggable timeline, selectable slide text, transcript drawer with the original script, slide dots, appendix toggle, mute, fullscreen, auto-hiding controls. |
 | `docs/slides/` | The live 16:9 slide deck (9 main slides + optional tie-rule appendix). |
 | `docs/audio/` | Audio-only page with players and timing sheet, plus the three MP3 tracks and `timing.json`. |
 | `docs/assets/fonts/` | Bundled Space Grotesk and Inter web fonts with their licenses. |
@@ -54,6 +54,8 @@ Voice: stock Microsoft neural voice `en-US-AndrewMultilingualNeural` via Edge TT
 
 The transport bar fades after a couple of seconds while playing; move the pointer to bring it back.
 
+Keyboard shortcuts work whenever focus is on the viewer rather than inside the slide frame. Clicking into a slide gives it focus so you can highlight and copy text; the transport bar, timeline, dots, and buttons keep working normally, or click any control to return to keyboard shortcuts.
+
 **Transcript:** open it with the **Transcript** button (or `View transcript` on the start screen). It shows the narration exactly as written — `Tishaura Jones`, not pronunciation respellings — with selectable text and slide headings that jump to that section. The optional appendix is included.
 
 ## Hosting on GitHub Pages
@@ -71,7 +73,7 @@ git push
 
 ## Notes on the prototype
 
-- The slides are regular HTML/CSS text, not images. The animated stage disables text selection so clicks and drags stay controls; the transcript drawer is the copy-friendly text view.
+- The slides are regular HTML/CSS text, not images: highlight and copy text directly inside the viewer. Must-use text selection takes priority over click/keyboard navigation inside the slide frame; moving between slides and playback stay on the viewer HUD and controls, with the selectable transcript as a full-script view.
 - The slides, narration text, timings, and audio are all data-driven at playback time via `docs/audio/timing.json`; the viewer itself is generic enough to become the player for future generated decks.
 - The example on slide 5 is illustrative, not polling data. Slide 4 uses the real 2021 St. Louis mayoral election under approval voting; the appendix is a proposal and is labeled as not being St. Louis law.
 - Seeking uses static file byte-range requests, which GitHub Pages supports.

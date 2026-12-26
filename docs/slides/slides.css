@@ -85,7 +85,8 @@ button { font-family: inherit; }
   background: var(--cream);
   overflow: hidden;
   box-shadow: 0 34px 120px rgba(0, 0, 0, 0.55);
-  user-select: none;
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 .slide {

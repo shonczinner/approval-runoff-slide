@@ -8,6 +8,7 @@
   const total = slides.length;
   const params = new URLSearchParams(window.location.search);
   const isStatic = params.get("static") === "1";
+  const isEmbedded = params.get("embed") === "1";
 
   const NOTES = [
     {
@@ -91,6 +92,7 @@
   let idleTimer = null;
 
   if (isStatic) document.body.classList.add("static");
+  if (isEmbedded) document.body.classList.add("embedded");
 
   /* ── Layout: fit the 1920×1080 stage inside the available viewport ── */
   function resize() {
@@ -255,16 +257,12 @@
   window.addEventListener("pointerdown", wake, { passive: true });
   window.addEventListener("touchstart", wake, { passive: true });
 
-  viewport.addEventListener("click", (event) => {
-    if (isStatic) return;
-    if (document.body.classList.contains("wn-open")) return;
-    const rect = viewport.getBoundingClientRect();
-    if (event.clientX - rect.left < rect.width * 0.18) prev();
-    else next();
-  });
-
   window.addEventListener("keydown", (event) => {
     const key = event.key;
+
+    // Embedded in the viewer: text selection owns the pointer and keyboard.
+    // Slide changes and playback shortcuts belong to the viewer controls.
+    if (isEmbedded) return;
 
     // Working-notes drawer is open: let it own the keyboard.
     if (document.body.classList.contains("wn-open")) return;
